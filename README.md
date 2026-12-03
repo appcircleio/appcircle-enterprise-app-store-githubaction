@@ -1,7 +1,7 @@
 ## Appcircle Enterprise App Store
 
-Appcircle Enterprise App Store is your own mobile app store for providing
-access to in-house apps with a customizable mobile storefront.
+Appcircle Enterprise App Store is your own mobile app store for providing access
+to in-house apps with a customizable mobile storefront.
 
 - **Customizable Storefront:** Distribute your in-house apps with a fully
   customizable mobile storefront.
@@ -16,14 +16,21 @@ Learn more about
 ## What Sets Apart Appcircle Enterprise App Store
 
 1. **Direct File Sharing:**
-   - **Skip Traditional Stores:** Share .IPA, APK, or AAB files directly,
-     avoiding the need to wait for Apple App Store or Google Play approvals.
+   - **Skip Traditional Stores:** Distribute iOS (.ipa) and Android (.apk)
+     binaries directly, avoiding the need to wait for Apple App Store or Google
+     Play approvals. Android App Bundles (.aab) can be uploaded, but they are
+     for Google Play submission only and cannot be published to the Beta or Live
+     channel.
 2. **Flexible Sharing Options:**
-   - **Beta and Live Channels:** Share your app on the Beta channel for testing new features or identifying bugs, or on the Live channel for stable versions.
-   - **Unlisted Publishing:** Publish an app version as unlisted to make it accessible only through a direct link, without appearing in the store's app list.
+   - **Beta and Live Channels:** Share your app on the Beta channel for testing
+     new features or identifying bugs, or on the Live channel for stable
+     versions.
+   - **Unlisted Publishing:** Publish an app version as unlisted to make it
+     accessible only through a direct link, without appearing in the store's app
+     list.
 3. **Enhanced Security:**
-   - **Secure Authentication:** Access the Enterprise App Store with
-     extra secure authentication using Enterprise Authentication Methods.
+   - **Secure Authentication:** Access the Enterprise App Store with extra
+     secure authentication using Enterprise Authentication Methods.
    - **Controlled Access:** Ensure that only authorized users can access the app
      store and its contents.
 4. **Customizable Mobile Storefront:**
@@ -39,11 +46,13 @@ Learn more about
      making it easy to manage and distribute apps within your organization.
    - **Efficient Management:** Track and manage applications, versions, testers,
      and teams effectively, ensuring a smooth distribution process.
-7. **Re-Sign and Auto-Resign:**
-   - **Update Without Rebuilding:** Re-sign iOS and Android binaries with updated signing identities, manually or automatically, and keep distributing without a new build.
+7. **Re-sign and Auto Re-sign:**
+   - **Update Without Rebuilding:** Re-sign iOS and Android binaries with
+     updated signing identities, manually or automatically, and keep
+     distributing without a new build.
 
-These features make the Appcircle Enterprise App Store a powerful tool
-for securely and efficiently distributing in-house applications, offering
+These features make the Appcircle Enterprise App Store a powerful tool for
+securely and efficiently distributing in-house applications, offering
 flexibility, enhanced security, and a streamlined workflow.
 
 ### System Requirements
@@ -53,9 +62,9 @@ flexibility, enhanced security, and a streamlined workflow.
 - macos-14 (arm64)
 - Ubuntu-22.04
 
-Note: Both Appcircle Cloud and self-hosted Appcircle installations are supported.
-See [Self-Hosted Appcircle](#self-hosted-appcircle) below to configure custom
-endpoints.
+Note: Both Appcircle Cloud and self-hosted Appcircle installations are
+supported. See [Self-Hosted Appcircle](#self-hosted-appcircle) below to
+configure custom endpoints.
 
 ![Enterprise App Store Dashboard](images/ent_app_store.png)
 
@@ -71,10 +80,16 @@ To generate a Personal API Token:
 
 ## How to use Appcircle Enterprise App Store Action
 
+Replace `<version>` with a release tag from the
+[Releases](https://github.com/appcircleio/appcircle-enterprise-app-store-githubaction/releases)
+page. A tag can be moved to another commit; to use an immutable reference, pin
+the full-length commit SHA of that release instead, for example
+`@<commit-sha> # <version>`.
+
 ```yml
 - name: Publish App to Appcircle Enterprise App Store
   id: store-publish-to-appcircle
-  uses: appcircleio/appcircle-enterprise-app-store-githubaction
+  uses: appcircleio/appcircle-enterprise-app-store-githubaction@<version>
   with:
     personalAPIToken: ${{ secrets.AC_PERSONAL_API_TOKEN }}
     appPath: APP_PATH
@@ -105,7 +120,7 @@ publish land in the sub-organization instead of the root organization.
 
 ```yml
 - name: Publish App to Appcircle Enterprise App Store
-  uses: appcircleio/appcircle-enterprise-app-store-githubaction
+  uses: appcircleio/appcircle-enterprise-app-store-githubaction@<version>
   with:
     personalAPIToken: ${{ secrets.AC_PERSONAL_API_TOKEN }}
     subOrganizationName: YOUR_SUB_ORGANIZATION_NAME
@@ -118,21 +133,21 @@ publish land in the sub-organization instead of the root organization.
 - `subOrganizationName`: Name of the sub-organization to upload into. Optional;
   defaults to the root organization. The name must match exactly and the token
   must have access to that sub-organization, otherwise the action fails instead
-  of falling back to the root organization.
-  It works the same way against a self-hosted installation; combine it with the
-  `authEndpoint` and `apiEndpoint` inputs described below.
+  of falling back to the root organization. It works the same way against a
+  self-hosted installation; combine it with the `authEndpoint` and `apiEndpoint`
+  inputs described below.
 
 ### Self-Hosted Appcircle
 
 If you run a self-hosted Appcircle installation, point the action to your own
 servers with the optional `authEndpoint` and `apiEndpoint` inputs. When omitted,
 they default to the Appcircle cloud (`https://auth.appcircle.io` and
-`https://api.appcircle.io`), so existing cloud workflows keep working without any
-change.
+`https://api.appcircle.io`), so existing cloud workflows keep working without
+any change.
 
 ```yml
 - name: Publish App to Appcircle Enterprise App Store
-  uses: appcircleio/appcircle-enterprise-app-store-githubaction
+  uses: appcircleio/appcircle-enterprise-app-store-githubaction@<version>
   with:
     personalAPIToken: ${{ secrets.AC_PERSONAL_API_TOKEN }}
     appPath: APP_PATH
@@ -151,17 +166,17 @@ change.
   the step stops before it sends a request, so a self-hosted token never goes to
   the Appcircle cloud.
 
-> **Self-signed or private CA certificates:** If your self-hosted Appcircle server
-> uses a self-signed certificate (or one issued by a private/internal CA), requests
-> will fail certificate validation. The action does not disable TLS verification.
-> Trust the server's CA on the runner: set the `NODE_EXTRA_CA_CERTS` environment
-> variable to a PEM file containing the CA certificate, or add the CA to the system
-> certificate store.
+> **Self-signed or private CA certificates:** If your self-hosted Appcircle
+> server uses a self-signed certificate (or one issued by a private/internal
+> CA), requests will fail certificate validation. The action does not disable
+> TLS verification. Trust the server's CA on the runner: set the
+> `NODE_EXTRA_CA_CERTS` environment variable to a PEM file containing the CA
+> certificate, or add the CA to the system certificate store.
 
 ### Leveraging Environment Variables
 
 Utilize environment variables seamlessly by substituting the parameters with
-${{ envs.VARIABLE_NAME }} in your task inputs. The action automatically
+`${{ env.VARIABLE_NAME }}` in your workflow inputs. The action automatically
 retrieves values from the specified environment variables within your pipeline.
 
 **Ensure that this action is added after build steps have been completed.**
