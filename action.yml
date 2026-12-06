@@ -1,8 +1,8 @@
 name: 'Appcircle Enterprise App Store'
 author: 'appcircleio'
 description:
-  'Appcircle Enterprise App Store is your own mobile app store for providing
-  access to in-house apps with a customizable mobile storefront.'
+  'Upload iOS and Android apps from CI/CD to your private enterprise mobile app
+  store for in-house distribution.'
 
 branding:
   icon: 'activity'
