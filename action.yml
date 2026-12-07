@@ -1,8 +1,8 @@
 name: 'Appcircle Enterprise App Store'
 author: 'appcircleio'
 description:
-  'Appcircle Enterprise App Store is your own mobile app store for providing
-  access to in-house apps with a customizable mobile storefront.'
+  'Upload iOS and Android apps from CI/CD to your private enterprise mobile app
+  store for in-house distribution.'
 
 branding:
   icon: 'activity'
@@ -16,13 +16,15 @@ inputs:
   authEndpoint:
     description:
       'Optional: Authentication endpoint URL for self-hosted Appcircle
-      installations. Defaults to the Appcircle cloud.'
+      installations. Defaults to the Appcircle cloud. Set both authEndpoint and
+      apiEndpoint for a self-hosted server, or leave both empty.'
     required: false
     default: 'https://auth.appcircle.io'
   apiEndpoint:
     description:
       'Optional: API endpoint URL for self-hosted Appcircle installations.
-      Defaults to the Appcircle cloud.'
+      Defaults to the Appcircle cloud. Set both authEndpoint and apiEndpoint for
+      a self-hosted server, or leave both empty.'
     required: false
     default: 'https://api.appcircle.io'
   subOrganizationName:
